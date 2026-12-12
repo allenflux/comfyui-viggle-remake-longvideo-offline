@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-viggle-remake-longvideo-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-Viggle-Remake-LongVideo with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-viggle-remake-longvideo-offline"
+Upstream = "https://github.com/SGUN-father/ComfyUI-Viggle-Remake-LongVideo.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-Viggle-Remake-LongVideo (Offline)"
+Icon = ""
