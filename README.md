@@ -1,42 +1,70 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Viggle Remake LongVideo · 分段替换长视频人物并衔接相邻片段"></h1>
+# Viggle Remake LongVideo
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-为 Viggle Remake 提供长视频人物替换流程。将源视频、参考图和原始音频编码为条件，再通过长视频节点分段处理，衔接相邻片段。
+## 简介
 
-## 使用示例
+为 Viggle Remake 提供长视频人物替换流程。
 
-![准备长视频与参考图 → 编码人物替换条件 → 设置窗口长度与重叠量 → 分窗采样检查衔接](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 用 `context_length` 和 `context_overlap` 设置长视频窗口及重叠长度
+- 通过 `fuse_method` 选择相邻窗口的融合方式
+- 可配合四张参考图和音频使用
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [Viggle Remake Long Video by神棍](#node-2) · `fuse_method`  
+  `pyramid` · `relative` · `flat` · `overlap-linear`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 3 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>分段替换长视频中的人物</summary>
+
+相关节点　[Viggle Remake Conditioning by神棍](#node-1) · [Viggle Remake Long Video by神棍](#node-2)
+
+![分段替换长视频中的人物](docs-cn/art/workflow.svg)
+
+![Viggle Remake Conditioning by神棍 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [Viggle Remake Conditioning by神棍](#node-1)。
+
+处理长视频时，先用原片和人物参考图设定替换条件，再设置采样窗口与重叠帧数。预览片段交界处，检查人物动作是否连贯。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**3** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-viggle-remake-longvideo-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Viggle Remake Conditioning by神棍**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Viggle Remake Long Video by神棍`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Viggle Remake Conditioning by神棍](#node-1) | `ViggleRemakeConditioningByShenGun` | 9 / 4 | `CONDITIONING` · `LATENT` |
-| [Viggle Remake Long Video by神棍](#node-2) | `ViggleRemakeLongVideoByShenGun` | 8 / 0 | `MODEL` |
-| [Viggle Remake Noise by神棍](#node-3) | `ViggleRemakeNoiseByShenGun` | 2 / 0 | `NOISE` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### Viggle Remake Conditioning by神棍
+<details>
+<summary>Viggle Remake Conditioning by神棍</summary>
 
 工作流标识 `ViggleRemakeConditioningByShenGun`　·　菜单 `Viggle Remake (by神棍)`
 
@@ -60,9 +88,12 @@ comfy node install comfyui-viggle-remake-longvideo-offline@1.0.4 --mode local --
 | 输出 1 | `positive` | `CONDITIONING` | 条件数据 |
 | 输出 2 | `latent` | `LATENT` | 潜空间样本 |
 
+</details>
+
 <a name="node-2"></a>
 
-### Viggle Remake Long Video by神棍
+<details>
+<summary>Viggle Remake Long Video by神棍</summary>
 
 工作流标识 `ViggleRemakeLongVideoByShenGun`　·　菜单 `Viggle Remake (by神棍)`
 
@@ -80,9 +111,12 @@ comfy node install comfyui-viggle-remake-longvideo-offline@1.0.4 --mode local --
 | 必填 | `slice_source` | `BOOLEAN` | 布尔值 |
 | 输出 1 | `model` | `MODEL` | 扩散模型 |
 
+</details>
+
 <a name="node-3"></a>
 
-### Viggle Remake Noise by神棍
+<details>
+<summary>Viggle Remake Noise by神棍</summary>
 
 工作流标识 `ViggleRemakeNoiseByShenGun`　·　菜单 `Viggle Remake (by神棍)`
 
@@ -94,13 +128,13 @@ comfy node install comfyui-viggle-remake-longvideo-offline@1.0.4 --mode local --
 | 必填 | `seed` | `INT` | 整数 |
 | 输出 1 | `NOISE` | `NOISE` | — |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
